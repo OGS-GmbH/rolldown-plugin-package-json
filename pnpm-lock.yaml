@@ -26,7 +26,7 @@ importers:
         version: 20.5.0(@types/node@25.5.0)(typescript@5.9.3)
       '@ogs-gmbh/oxlint-presets':
         specifier: ^1.0.4
-        version: 1.0.4(oxlint@1.57.0)
+        version: 1.3.0
       '@ogs-gmbh/vitepress-plugin-sidebar':
         specifier: ^1.0.3
         version: 1.0.3
@@ -515,10 +515,8 @@ packages:
   '@ogs-gmbh/ogsid-11-theme@1.0.0':
     resolution: {integrity: sha512-8ZXrAy2HO36f50xfQds0EOLJAlknbn7HfkGMRZKZqK/xDKcZP/V8j+GAt98t93RqvaiDX97p+UTlobK0xNwcbQ==}
 
-  '@ogs-gmbh/oxlint-presets@1.0.4':
-    resolution: {integrity: sha512-IereQKOc1upmT6LJ5bTTM1/vYYGwAiGXgI1PB18n1bhffmbbKbsxzOxB0by5wc64M/CwHm4BXIdYZbHgZaXqAg==}
-    peerDependencies:
-      oxlint: ^1.50.0
+  '@ogs-gmbh/oxlint-presets@1.3.0':
+    resolution: {integrity: sha512-pZw4zh07VvZzB99m1fQQCdb5CYJVHRc4cqEG1gctgUcDIBVUH6hAFBcDq+7sajcHlLEhr1Ai7CqfDxzMyjGggA==}
 
   '@ogs-gmbh/vitepress-plugin-sidebar@1.0.3':
     resolution: {integrity: sha512-fIlp+eWR4fuarE0RodrnI6cMSswRKE8mYaD9UB+C3puPNBPB7fQea+7luA0HTqQzPvP+TTnYl0xTFue+9Sl70A==}
@@ -1491,6 +1489,7 @@ packages:
   dts-resolver@2.1.3:
     resolution: {integrity: sha512-bihc7jPC90VrosXNzK0LTE2cuLP6jr0Ro8jk+kMugHReJVLIpHz/xadeq3MhuwyO4TD4OA3L1Q8pBBFRc08Tsw==}
     engines: {node: '>=20.19.0'}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -1587,6 +1586,7 @@ packages:
   git-raw-commits@5.0.1:
     resolution: {integrity: sha512-Y+csSm2GD/PCSh6Isd/WiMjNAydu0VBiG9J7EdQsNA5P9uXvLayqjmTsNlK5Gs9IhblFZqOU0yid5Il5JPoLiQ==}
     engines: {node: '>=18'}
+    deprecated: Deprecated and no longer maintained. Use @conventional-changelog/git-client instead.
     hasBin: true
 
   global-directory@4.0.1:
@@ -2908,9 +2908,11 @@ snapshots:
 
   '@ogs-gmbh/ogsid-11-theme@1.0.0': {}
 
-  '@ogs-gmbh/oxlint-presets@1.0.4(oxlint@1.57.0)':
+  '@ogs-gmbh/oxlint-presets@1.3.0':
     dependencies:
       oxlint: 1.57.0
+    transitivePeerDependencies:
+      - oxlint-tsgolint
 
   '@ogs-gmbh/vitepress-plugin-sidebar@1.0.3': {}
 
